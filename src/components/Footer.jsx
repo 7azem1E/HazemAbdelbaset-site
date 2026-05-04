@@ -1,4 +1,8 @@
 import { Link } from 'react-router-dom'
+import AnimatedSection from './motion/AnimatedSection'
+import AnimatedCardGrid from './motion/AnimatedCardGrid'
+import AnimatedCard from './motion/AnimatedCard'
+import AnimatedTextBlock from './motion/AnimatedTextBlock'
 
 const internalLinks = [
   { label: 'Home', to: '/' },
@@ -28,7 +32,8 @@ export default function Footer() {
   }
 
   return (
-    <footer
+    <AnimatedSection
+      as="footer"
       style={{
         padding: '4rem 4rem 2.5rem',
         borderTop: '1px solid var(--t07)',
@@ -36,7 +41,8 @@ export default function Footer() {
       }}
     >
       <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
-        <div
+        <AnimatedCardGrid
+          speed="slow"
           style={{
             display: 'grid',
             gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))',
@@ -45,7 +51,7 @@ export default function Footer() {
           }}
         >
           {/* Brand */}
-          <div>
+          <AnimatedCard>
             <p style={{ color: 'var(--text)', fontSize: '0.8rem', fontWeight: 500, letterSpacing: '0.22em', textTransform: 'uppercase', margin: '0 0 0.4rem 0' }}>
               Hazem Abdelbaset
             </p>
@@ -55,10 +61,10 @@ export default function Footer() {
             <p style={{ color: 'var(--t18)', fontSize: '0.7rem', lineHeight: 1.7, fontWeight: 300, maxWidth: '200px' }}>
               Helping ambitious brands in the Arab world build stronger visual presence.
             </p>
-          </div>
+          </AnimatedCard>
 
           {/* Navigation */}
-          <div>
+          <AnimatedCard>
             <p style={{ color: 'var(--t28)', fontSize: '0.6rem', letterSpacing: '0.28em', textTransform: 'uppercase', margin: '0 0 1.25rem 0', fontWeight: 500 }}>
               Navigation
             </p>
@@ -73,10 +79,10 @@ export default function Footer() {
                 {link.label}
               </Link>
             ))}
-          </div>
+          </AnimatedCard>
 
           {/* Connect */}
-          <div>
+          <AnimatedCard>
             <p style={{ color: 'var(--t28)', fontSize: '0.6rem', letterSpacing: '0.28em', textTransform: 'uppercase', margin: '0 0 1.25rem 0', fontWeight: 500 }}>
               Connect
             </p>
@@ -93,11 +99,12 @@ export default function Footer() {
                 {link.label}
               </a>
             ))}
-          </div>
-        </div>
+          </AnimatedCard>
+        </AnimatedCardGrid>
 
         {/* Bottom row */}
-        <div
+        <AnimatedTextBlock
+          delay={0.1}
           style={{
             borderTop: '1px solid var(--t07)',
             paddingTop: '1.5rem',
@@ -114,8 +121,8 @@ export default function Footer() {
           <p style={{ color: 'var(--t10)', fontSize: '0.62rem', letterSpacing: '0.12em', margin: 0, fontWeight: 300 }}>
             © {new Date().getFullYear()} Hazem Abdelbaset
           </p>
-        </div>
+        </AnimatedTextBlock>
       </div>
-    </footer>
+    </AnimatedSection>
   )
 }

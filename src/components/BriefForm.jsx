@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { motion } from 'framer-motion'
 import { CALENDLY_LINK } from '../data/contact-links'
+import AnimatedSection from './motion/AnimatedSection'
 
 const INITIAL_FORM = {
   name: '',
@@ -150,7 +151,10 @@ function RadioGroup({ name, options, value, onChange, error }) {
 
 function FormSection({ title, children }) {
   return (
-    <div style={{ borderTop: '1px solid var(--t07)', paddingTop: '2.5rem', display: 'flex', flexDirection: 'column', gap: '1.75rem' }}>
+    <AnimatedSection
+      as="div"
+      style={{ borderTop: '1px solid var(--t07)', paddingTop: '2.5rem', display: 'flex', flexDirection: 'column', gap: '1.75rem' }}
+    >
       <p
         style={{
           color: 'var(--t28)',
@@ -163,7 +167,7 @@ function FormSection({ title, children }) {
         {title}
       </p>
       {children}
-    </div>
+    </AnimatedSection>
   )
 }
 

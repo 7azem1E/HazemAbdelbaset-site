@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { motion } from 'framer-motion'
+import AnimatedSection from './motion/AnimatedSection'
 
 const INITIAL = { name: '', email: '', inquiryType: '', message: '' }
 
@@ -70,83 +71,91 @@ export default function ContactForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} noValidate style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '1.25rem' }}>
-        <Field label="Name" required>
-          <input
-            name="name"
-            placeholder="Your name"
-            value={form.name}
-            onChange={handleChange}
-            className="form-input"
-          />
-          {errors.name && <span style={{ color: 'rgba(252,100,100,0.8)', fontSize: '0.7rem' }}>{errors.name}</span>}
-        </Field>
-        <Field label="Email" required>
-          <input
-            name="email"
-            type="email"
-            placeholder="your@email.com"
-            value={form.email}
-            onChange={handleChange}
-            className="form-input"
-          />
-          {errors.email && <span style={{ color: 'rgba(252,100,100,0.8)', fontSize: '0.7rem' }}>{errors.email}</span>}
-        </Field>
-      </div>
+    <AnimatedSection as="div">
+      <form onSubmit={handleSubmit} noValidate style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '1.25rem' }}>
+          <Field label="Name" required>
+            <input
+              name="name"
+              placeholder="Your name"
+              value={form.name}
+              onChange={handleChange}
+              className="form-input"
+            />
+            {errors.name && <span style={{ color: 'rgba(252,100,100,0.8)', fontSize: '0.7rem' }}>{errors.name}</span>}
+          </Field>
+          <Field label="Email" required>
+            <input
+              name="email"
+              type="email"
+              placeholder="your@email.com"
+              value={form.email}
+              onChange={handleChange}
+              className="form-input"
+            />
+            {errors.email && <span style={{ color: 'rgba(252,100,100,0.8)', fontSize: '0.7rem' }}>{errors.email}</span>}
+          </Field>
+        </div>
 
-      <Field label="Inquiry type">
-        <select
-          name="inquiryType"
-          value={form.inquiryType}
-          onChange={handleChange}
-          className="form-select"
+        <Field label="Inquiry type">
+          <select
+            name="inquiryType"
+            value={form.inquiryType}
+            onChange={handleChange}
+            className="form-select"
+          >
+            <option value="">Select inquiry type</option>
+            <option value="project">Project inquiry</option>
+            <option value="collaboration">Collaboration</option>
+            <option value="general">General question</option>
+            <option value="other">Other</option>
+          </select>
+        </Field>
+
+        <Field label="Message" required>
+          <textarea
+            name="message"
+            placeholder="What's on your mind?"
+            value={form.message}
+            onChange={handleChange}
+            rows={5}
+            className="form-input"
+            style={{ resize: 'vertical', minHeight: '120px' }}
+          />
+          {errors.message && <span style={{ color: 'rgba(252,100,100,0.8)', fontSize: '0.7rem' }}>{errors.message}</span>}
+        </Field>
+
+        <button
+          type="submit"
+          style={{
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: '0.5rem',
+            padding: '0.9rem 2rem',
+            backgroundColor: 'var(--btn-bg)',
+            color: 'var(--btn-text)',
+            fontFamily: "'Poppins', sans-serif",
+            fontSize: '0.75rem',
+            fontWeight: 600,
+            letterSpacing: '0.2em',
+            textTransform: 'uppercase',
+            border: 'none',
+            cursor: 'pointer',
+            transition: 'background-color 0.3s ease, transform 0.2s ease',
+            alignSelf: 'flex-start',
+          }}
+          onMouseEnter={(e) => {
+            e.currentTarget.style.backgroundColor = 'var(--btn-hover)'
+            e.currentTarget.style.transform = 'translateY(-2px)'
+          }}
+          onMouseLeave={(e) => {
+            e.currentTarget.style.backgroundColor = 'var(--btn-bg)'
+            e.currentTarget.style.transform = 'translateY(0)'
+          }}
         >
-          <option value="">Select inquiry type</option>
-          <option value="project">Project inquiry</option>
-          <option value="collaboration">Collaboration</option>
-          <option value="general">General question</option>
-          <option value="other">Other</option>
-        </select>
-      </Field>
-
-      <Field label="Message" required>
-        <textarea
-          name="message"
-          placeholder="What's on your mind?"
-          value={form.message}
-          onChange={handleChange}
-          rows={5}
-          className="form-input"
-          style={{ resize: 'vertical', minHeight: '120px' }}
-        />
-        {errors.message && <span style={{ color: 'rgba(252,100,100,0.8)', fontSize: '0.7rem' }}>{errors.message}</span>}
-      </Field>
-
-      <button
-        type="submit"
-        style={{
-          display: 'inline-flex',
-          alignItems: 'center',
-          gap: '0.5rem',
-          padding: '0.9rem 2rem',
-          backgroundColor: 'var(--btn-bg)',
-          color: 'var(--btn-text)',
-          fontFamily: "'Poppins', sans-serif",
-          fontSize: '0.75rem',
-          fontWeight: 600,
-          letterSpacing: '0.2em',
-          textTransform: 'uppercase',
-          border: 'none',
-          cursor: 'pointer',
-          transition: 'background-color 0.3s ease',
-          alignSelf: 'flex-start',
-        }}
-        onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = 'var(--btn-hover)')}
-        onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = 'var(--btn-bg)')}
-      >
-        Send message ↗
-      </button>
-    </form>
+          Send message ↗
+        </button>
+      </form>
+    </AnimatedSection>
   )
 }

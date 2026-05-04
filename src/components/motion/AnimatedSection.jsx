@@ -7,8 +7,11 @@ export default function AnimatedSection({
   style = {},
   id,
   delay = 0,
+  as = 'section',
+  ...rest
 }) {
   const prefersReducedMotion = useReducedMotion()
+  const MotionComponent = motion[as] || motion.section
 
   const variant = prefersReducedMotion ? reducedFadeIn : fadeUp
   const customVariant = {
@@ -23,7 +26,7 @@ export default function AnimatedSection({
   }
 
   return (
-    <motion.section
+    <MotionComponent
       id={id}
       className={className}
       style={style}
@@ -31,8 +34,9 @@ export default function AnimatedSection({
       initial="hidden"
       whileInView="visible"
       viewport={viewportOnce}
+      {...rest}
     >
       {children}
-    </motion.section>
+    </MotionComponent>
   )
 }

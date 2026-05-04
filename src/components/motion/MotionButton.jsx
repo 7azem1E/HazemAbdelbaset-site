@@ -8,7 +8,9 @@ export default function MotionButton({
   onClick,
   className = '',
   style = {},
-  variant = 'primary', // 'primary' or 'outline'
+  onMouseEnter,
+  onMouseLeave,
+  ...rest
 }) {
   const baseStyle = {
     display: 'inline-flex',
@@ -17,7 +19,7 @@ export default function MotionButton({
     gap: '0.5rem',
     fontFamily: "'Poppins', sans-serif",
     fontSize: '0.72rem',
-    fontWeight: variant === 'primary' ? 600 : 400,
+    fontWeight: 600,
     letterSpacing: '0.2em',
     textTransform: 'uppercase',
     textDecoration: 'none',
@@ -25,7 +27,6 @@ export default function MotionButton({
     ...style,
   }
 
-  // Handle subtle hover explicitly if needed, but framer motion `whileHover` is better
   const hoverProps = {
     whileHover: { y: -2, transition: { duration: 0.2 } },
     whileTap: { scale: 0.98 },
@@ -34,7 +35,15 @@ export default function MotionButton({
   if (to) {
     return (
       <motion.div {...hoverProps} style={{ display: 'inline-block' }}>
-        <Link to={to} className={className} style={baseStyle} onClick={onClick}>
+        <Link
+          to={to}
+          className={className}
+          style={baseStyle}
+          onClick={onClick}
+          onMouseEnter={onMouseEnter}
+          onMouseLeave={onMouseLeave}
+          {...rest}
+        >
           {children}
         </Link>
       </motion.div>
@@ -42,9 +51,20 @@ export default function MotionButton({
   }
 
   if (href) {
+    const isExternal = href.startsWith('http') || href.startsWith('mailto:')
     return (
       <motion.div {...hoverProps} style={{ display: 'inline-block' }}>
-        <a href={href} className={className} style={baseStyle} onClick={onClick}>
+        <a
+          href={href}
+          className={className}
+          style={baseStyle}
+          onClick={onClick}
+          onMouseEnter={onMouseEnter}
+          onMouseLeave={onMouseLeave}
+          target={isExternal ? '_blank' : undefined}
+          rel={isExternal ? 'noopener noreferrer' : undefined}
+          {...rest}
+        >
           {children}
         </a>
       </motion.div>
@@ -57,6 +77,9 @@ export default function MotionButton({
       className={className}
       style={baseStyle}
       onClick={onClick}
+      onMouseEnter={onMouseEnter}
+      onMouseLeave={onMouseLeave}
+      {...rest}
     >
       {children}
     </motion.button>

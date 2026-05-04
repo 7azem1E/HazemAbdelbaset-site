@@ -7,6 +7,7 @@ export default function AnimatedTextBlock({
   style = {},
   as: Component = 'div',
   delay = 0,
+  ...rest          // ← passes dir, id, onClick, etc.
 }) {
   const prefersReducedMotion = useReducedMotion()
   const MotionComponent = motion[Component] || motion.div
@@ -31,6 +32,7 @@ export default function AnimatedTextBlock({
       initial="hidden"
       whileInView="visible"
       viewport={viewportOnce}
+      {...rest}
     >
       {children}
     </MotionComponent>
