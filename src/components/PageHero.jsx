@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion'
+import AnimatedTextBlock from './motion/AnimatedTextBlock'
 
 export default function PageHero({ label, title, titleAccent, titleAr, subtitle, subtitleAr, align = 'left' }) {
   const isCenter = align === 'center'
@@ -28,10 +28,7 @@ export default function PageHero({ label, title, titleAccent, titleAr, subtitle,
 
       <div style={{ maxWidth: '1200px', margin: '0 auto', position: 'relative', zIndex: 1 }}>
         {label && (
-          <motion.div
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
+          <AnimatedTextBlock
             style={{
               display: 'flex',
               alignItems: 'center',
@@ -52,14 +49,13 @@ export default function PageHero({ label, title, titleAccent, titleAr, subtitle,
             >
               {label}
             </span>
-          </motion.div>
+          </AnimatedTextBlock>
         )}
 
         <div style={{ overflow: 'hidden', marginBottom: titleAr ? '1.5rem' : '2rem' }}>
-          <motion.h1
-            initial={{ opacity: 0, y: 50 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1], delay: 0.1 }}
+          <AnimatedTextBlock
+            as="h1"
+            delay={0.1}
             style={{
               color: 'var(--text)',
               fontFamily: "'Poppins', sans-serif",
@@ -78,14 +74,12 @@ export default function PageHero({ label, title, titleAccent, titleAr, subtitle,
                 <span style={{ color: 'var(--accent)' }}>{titleAccent}</span>
               </>
             )}
-          </motion.h1>
+          </AnimatedTextBlock>
         </div>
 
         {titleAr && (
-          <motion.div
-            initial={{ opacity: 0, y: 25 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.25 }}
+          <AnimatedTextBlock
+            delay={0.25}
             dir="rtl"
             style={{ marginBottom: subtitle ? '1.5rem' : '0', textAlign: isCenter ? 'center' : 'right' }}
           >
@@ -102,14 +96,13 @@ export default function PageHero({ label, title, titleAccent, titleAr, subtitle,
             >
               {titleAr}
             </p>
-          </motion.div>
+          </AnimatedTextBlock>
         )}
 
         {subtitle && (
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.35 }}
+          <AnimatedTextBlock
+            as="p"
+            delay={0.35}
             style={{
               color: 'var(--t40)',
               fontSize: 'clamp(0.88rem, 1.2vw, 1rem)',
@@ -120,7 +113,7 @@ export default function PageHero({ label, title, titleAccent, titleAr, subtitle,
             }}
           >
             {subtitle}
-          </motion.p>
+          </AnimatedTextBlock>
         )}
       </div>
     </section>

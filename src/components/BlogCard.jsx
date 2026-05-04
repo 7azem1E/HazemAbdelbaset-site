@@ -1,14 +1,11 @@
-import { motion } from 'framer-motion'
 import { Link } from 'react-router-dom'
+import AnimatedCard from './motion/AnimatedCard'
 
 export default function BlogCard({ post, index = 0, featured = false }) {
   return (
-    <motion.article
+    <AnimatedCard
+      as="article"
       className="blog-card"
-      initial={{ opacity: 0, y: 35 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-50px' }}
-      transition={{ duration: 0.8, delay: index * 0.1, ease: [0.22, 1, 0.36, 1] }}
       style={{
         backgroundColor: 'var(--bg)',
         border: '1px solid var(--t07)',
@@ -141,6 +138,6 @@ export default function BlogCard({ post, index = 0, featured = false }) {
           transform: scaleX(1) !important;
         }
       `}</style>
-    </motion.article>
+    </AnimatedCard>
   )
 }

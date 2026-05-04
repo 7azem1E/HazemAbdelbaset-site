@@ -1,13 +1,9 @@
-import { motion } from 'framer-motion'
 import { Link } from 'react-router-dom'
+import AnimatedCard from './motion/AnimatedCard'
 
 export default function CaseStudyCard({ project, index = 0 }) {
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 40 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-60px' }}
-      transition={{ duration: 0.85, delay: index * 0.1, ease: [0.22, 1, 0.36, 1] }}
+    <AnimatedCard
       style={{
         display: 'flex',
         flexDirection: 'column',
@@ -150,6 +146,6 @@ export default function CaseStudyCard({ project, index = 0 }) {
           <span>↗</span>
         </Link>
       </div>
-    </motion.div>
+    </AnimatedCard>
   )
 }

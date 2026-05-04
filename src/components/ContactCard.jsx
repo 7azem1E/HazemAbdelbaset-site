@@ -1,12 +1,8 @@
-import { motion } from 'framer-motion'
+import AnimatedCard from './motion/AnimatedCard'
 
 export default function ContactCard({ contact, index = 0 }) {
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 30 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-50px' }}
-      transition={{ duration: 0.75, delay: index * 0.1, ease: [0.22, 1, 0.36, 1] }}
+    <AnimatedCard
       style={{
         border: '1px solid var(--t07)',
         padding: '2.25rem',
@@ -80,6 +76,6 @@ export default function ContactCard({ contact, index = 0 }) {
       >
         {contact.buttonText} ↗
       </a>
-    </motion.div>
+    </AnimatedCard>
   )
 }

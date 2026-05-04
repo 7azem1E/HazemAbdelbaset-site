@@ -1,4 +1,6 @@
-import { motion, useReducedMotion } from 'framer-motion'
+import AnimatedTextBlock from './motion/AnimatedTextBlock'
+import AnimatedCardGrid from './motion/AnimatedCardGrid'
+import AnimatedCard from './motion/AnimatedCard'
 
 const steps = [
   {
@@ -28,8 +30,6 @@ const steps = [
 ]
 
 export default function Process() {
-  const prefersReducedMotion = useReducedMotion()
-
   return (
     <section
       id="process"
@@ -39,23 +39,17 @@ export default function Process() {
       }}
     >
       <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
-        <motion.div
-          initial={{ opacity: 0, y: 15 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-100px' }}
-          transition={{ duration: 0.6 }}
+        <AnimatedTextBlock
           style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginBottom: '3rem' }}
         >
           <span style={{ color: 'var(--accent)', fontSize: '0.68rem', letterSpacing: '0.3em', textTransform: 'uppercase' }}>(04)</span>
           <div style={{ width: '40px', height: '1px', backgroundColor: 'var(--t18)' }} />
           <span style={{ color: 'var(--t28)', fontSize: '0.68rem', letterSpacing: '0.3em', textTransform: 'uppercase' }}>Process</span>
-        </motion.div>
+        </AnimatedTextBlock>
 
-        <motion.h2
-          initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-80px' }}
-          transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+        <AnimatedTextBlock
+          as="h2"
+          delay={0.1}
           style={{
             color: 'var(--text)',
             fontFamily: "'Poppins', sans-serif",
@@ -68,9 +62,9 @@ export default function Process() {
           }}
         >
           How I Work
-        </motion.h2>
+        </AnimatedTextBlock>
 
-        <div
+        <AnimatedCardGrid
           style={{
             display: 'grid',
             gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))',
@@ -79,12 +73,8 @@ export default function Process() {
           }}
         >
           {steps.map((step, i) => (
-            <motion.div
+            <AnimatedCard
               key={step.number}
-              initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 40 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-60px' }}
-              transition={{ duration: 0.8, delay: i * 0.14, ease: [0.22, 1, 0.36, 1] }}
               style={{
                 backgroundColor: 'var(--bg)',
                 padding: '2.5rem',
@@ -93,11 +83,9 @@ export default function Process() {
                 gap: '1.25rem',
               }}
             >
-              <motion.span
-                initial={{ opacity: 0 }}
-                whileInView={{ opacity: 1 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: i * 0.14 + 0.3 }}
+              <AnimatedTextBlock
+                as="span"
+                delay={i * 0.14 + 0.3} // keeping the extra delay for the number reveal
                 style={{
                   color: 'var(--accent-strong)',
                   fontFamily: "'Poppins', sans-serif",
@@ -105,10 +93,11 @@ export default function Process() {
                   fontSize: 'clamp(2.8rem, 4vw, 4rem)',
                   lineHeight: 1,
                   letterSpacing: '-0.03em',
+                  display: 'block',
                 }}
               >
                 {step.number}
-              </motion.span>
+              </AnimatedTextBlock>
 
               <h3
                 style={{
@@ -151,9 +140,9 @@ export default function Process() {
               >
                 {step.description}
               </p>
-            </motion.div>
+            </AnimatedCard>
           ))}
-        </div>
+        </AnimatedCardGrid>
       </div>
     </section>
   )

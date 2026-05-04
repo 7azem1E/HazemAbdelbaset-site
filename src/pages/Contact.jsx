@@ -1,9 +1,12 @@
-import { motion } from 'framer-motion'
 import { Link } from 'react-router-dom'
 import PageTransition from '../components/PageTransition'
 import ContactCard from '../components/ContactCard'
 import ContactForm from '../components/ContactForm'
 import { contactLinks } from '../data/contact-links'
+import AnimatedTextBlock from '../components/motion/AnimatedTextBlock'
+import AnimatedSection from '../components/motion/AnimatedSection'
+import AnimatedCardGrid from '../components/motion/AnimatedCardGrid'
+import MotionButton from '../components/motion/MotionButton'
 
 export default function Contact() {
   return (
@@ -29,22 +32,18 @@ export default function Contact() {
           }}
         />
         <div style={{ maxWidth: '900px', margin: '0 auto', position: 'relative', zIndex: 1 }}>
-          <motion.div
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
+          <AnimatedTextBlock
             style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '2rem' }}
           >
             <div style={{ width: '30px', height: '1px', backgroundColor: 'var(--accent)' }} />
             <span style={{ color: 'var(--t28)', fontSize: '0.68rem', letterSpacing: '0.3em', textTransform: 'uppercase' }}>
               Contact
             </span>
-          </motion.div>
+          </AnimatedTextBlock>
 
-          <motion.h1
-            initial={{ opacity: 0, y: 40 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1], delay: 0.1 }}
+          <AnimatedTextBlock
+            as="h1"
+            delay={0.1}
             dir="rtl"
             style={{
               fontFamily: "'Cairo', sans-serif",
@@ -60,12 +59,11 @@ export default function Contact() {
             }}
           >
             خلينا نتكلم.
-          </motion.h1>
+          </AnimatedTextBlock>
 
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.25 }}
+          <AnimatedTextBlock
+            as="p"
+            delay={0.25}
             dir="rtl"
             style={{
               fontFamily: "'Cairo', sans-serif",
@@ -81,7 +79,7 @@ export default function Contact() {
             }}
           >
             لو عندك سؤال، تعاون، أو حابب تبدأ الكلام بشكل أبسط قبل ما تبعت بريف كامل، تقدر تتواصل من هنا.
-          </motion.p>
+          </AnimatedTextBlock>
         </div>
       </section>
 
@@ -99,7 +97,7 @@ export default function Contact() {
           >
             Direct links
           </p>
-          <div
+          <AnimatedCardGrid
             style={{
               display: 'grid',
               gridTemplateColumns: 'repeat(auto-fill, minmax(240px, 1fr))',
@@ -112,18 +110,14 @@ export default function Contact() {
                 <ContactCard contact={contact} index={i} />
               </div>
             ))}
-          </div>
+          </AnimatedCardGrid>
         </div>
       </section>
 
       {/* Short contact form */}
       <section style={{ padding: '5rem 4rem', borderBottom: '1px solid var(--t07)' }}>
         <div style={{ maxWidth: '700px', margin: '0 auto' }}>
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-80px' }}
-            transition={{ duration: 0.7 }}
+          <AnimatedTextBlock
             style={{ marginBottom: '3rem' }}
           >
             <p
@@ -151,20 +145,18 @@ export default function Contact() {
             >
               Or write directly.
             </h2>
-          </motion.div>
+          </AnimatedTextBlock>
 
-          <ContactForm />
+          <AnimatedSection delay={0.1}>
+            <ContactForm />
+          </AnimatedSection>
         </div>
       </section>
 
       {/* CTA to Start Project */}
-      <section style={{ padding: '5rem 4rem 7rem' }}>
+      <AnimatedSection style={{ padding: '5rem 4rem 7rem' }}>
         <div style={{ maxWidth: '700px', margin: '0 auto' }}>
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-60px' }}
-            transition={{ duration: 0.7 }}
+          <div
             style={{
               border: '1px solid var(--t07)',
               padding: '2.5rem',
@@ -196,28 +188,22 @@ export default function Contact() {
             >
               If you already know you need a visual system, campaign visuals, or brand identity work — use the project brief page. It helps us get to clarity faster.
             </p>
-            <Link
+            <MotionButton
               to="/start-project"
               style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '0.4rem',
                 color: 'var(--accent)',
-                fontSize: '0.75rem',
-                letterSpacing: '0.2em',
-                textTransform: 'uppercase',
-                textDecoration: 'none',
                 transition: 'color 0.2s ease',
                 alignSelf: 'flex-start',
+                padding: 0,
               }}
               onMouseEnter={(e) => (e.currentTarget.style.color = 'var(--accent-strong)')}
               onMouseLeave={(e) => (e.currentTarget.style.color = 'var(--accent)')}
             >
               Start a Project ↗
-            </Link>
-          </motion.div>
+            </MotionButton>
+          </div>
         </div>
-      </section>
+      </AnimatedSection>
     </PageTransition>
   )
 }

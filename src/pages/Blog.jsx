@@ -1,9 +1,10 @@
 import { useState } from 'react'
-import { motion } from 'framer-motion'
 import { blogPosts, blogCategories } from '../data/blog-posts'
 import PageTransition from '../components/PageTransition'
 import PageHero from '../components/PageHero'
 import BlogCard from '../components/BlogCard'
+import AnimatedTextBlock from '../components/motion/AnimatedTextBlock'
+import AnimatedCardGrid from '../components/motion/AnimatedCardGrid'
 
 export default function Blog() {
   const [activeCategory, setActiveCategory] = useState('All')
@@ -29,10 +30,8 @@ export default function Blog() {
       <section style={{ padding: '5rem 4rem 8rem', borderBottom: '1px solid var(--t07)' }}>
         <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
           {/* Category filter */}
-          <motion.div
-            initial={{ opacity: 0, y: 15 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.1 }}
+          <AnimatedTextBlock
+            delay={0.1}
             style={{ display: 'flex', flexWrap: 'wrap', gap: '0.6rem', marginBottom: '4rem' }}
           >
             {blogCategories.map((cat) => (
@@ -68,7 +67,7 @@ export default function Blog() {
                 {cat}
               </button>
             ))}
-          </motion.div>
+          </AnimatedTextBlock>
 
           {/* Featured article */}
           {activeCategory === 'All' && featured && (
@@ -104,7 +103,7 @@ export default function Blog() {
                   All articles
                 </p>
               )}
-              <div
+              <AnimatedCardGrid
                 style={{
                   display: 'grid',
                   gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))',
@@ -117,7 +116,7 @@ export default function Blog() {
                     <BlogCard post={post} index={activeCategory === 'All' ? i + 1 : i} />
                   </div>
                 ))}
-              </div>
+              </AnimatedCardGrid>
             </>
           ) : (
             <p style={{ color: 'var(--t28)', fontSize: '0.88rem', textAlign: 'center', padding: '4rem 0' }}>

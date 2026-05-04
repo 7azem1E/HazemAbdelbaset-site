@@ -1,4 +1,6 @@
-import { motion, useReducedMotion } from 'framer-motion'
+import AnimatedTextBlock from './motion/AnimatedTextBlock'
+import AnimatedCardGrid from './motion/AnimatedCardGrid'
+import AnimatedCard from './motion/AnimatedCard'
 
 const services = [
   {
@@ -40,8 +42,6 @@ const services = [
 ]
 
 export default function Services() {
-  const prefersReducedMotion = useReducedMotion()
-
   return (
     <section
       id="services"
@@ -51,23 +51,15 @@ export default function Services() {
       }}
     >
       <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
-        <motion.div
-          initial={{ opacity: 0, y: 15 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-100px' }}
-          transition={{ duration: 0.6 }}
+        <AnimatedTextBlock
           style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginBottom: '3rem' }}
         >
           <span style={{ color: 'var(--accent)', fontSize: '0.68rem', letterSpacing: '0.3em', textTransform: 'uppercase' }}>(02)</span>
           <div style={{ width: '40px', height: '1px', backgroundColor: 'var(--t18)' }} />
           <span style={{ color: 'var(--t28)', fontSize: '0.68rem', letterSpacing: '0.3em', textTransform: 'uppercase' }}>Services</span>
-        </motion.div>
+        </AnimatedTextBlock>
 
-        <motion.h2
-          initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-80px' }}
-          transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+        <AnimatedTextBlock as="h2" delay={0.1}
           style={{
             color: 'var(--text)',
             fontFamily: "'Poppins', sans-serif",
@@ -80,9 +72,9 @@ export default function Services() {
           }}
         >
           What I Build
-        </motion.h2>
+        </AnimatedTextBlock>
 
-        <div
+        <AnimatedCardGrid
           style={{
             display: 'grid',
             gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
@@ -91,13 +83,9 @@ export default function Services() {
           }}
         >
           {services.map((service, i) => (
-            <motion.div
+            <AnimatedCard
               key={service.number}
               className="service-card"
-              initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 40 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-60px' }}
-              transition={{ duration: 0.8, delay: i * 0.12, ease: [0.22, 1, 0.36, 1] }}
               style={{
                 backgroundColor: 'var(--bg)',
                 padding: '2.5rem',
@@ -201,9 +189,9 @@ export default function Services() {
                   ))}
                 </ul>
               </div>
-            </motion.div>
+            </AnimatedCard>
           ))}
-        </div>
+        </AnimatedCardGrid>
       </div>
 
       <style>{`

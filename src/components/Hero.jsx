@@ -1,5 +1,6 @@
 import { motion, useReducedMotion } from 'framer-motion'
 import { Link } from 'react-router-dom'
+import { ease as editorialEasing } from '../utils/motion'
 
 // Left column: name slides up from below overflow-hidden container
 const leftContainer = {
@@ -9,12 +10,12 @@ const leftContainer = {
 
 const nameReveal = {
   hidden: { y: '115%', opacity: 0 },
-  visible: { y: 0, opacity: 1, transition: { duration: 1.1, ease: [0.16, 1, 0.3, 1] } },
+  visible: { y: 0, opacity: 1, transition: { duration: 1.1, ease: editorialEasing } },
 }
 
 const roleReveal = {
   hidden: { opacity: 0, x: -16 },
-  visible: { opacity: 1, x: 0, transition: { duration: 0.9, ease: [0.25, 0.1, 0.25, 1] } },
+  visible: { opacity: 1, x: 0, transition: { duration: 0.9, ease: editorialEasing } },
 }
 
 // Right column: delayed so name reads first, then content fills
@@ -25,7 +26,7 @@ const rightContainer = {
 
 const fadeUp = {
   hidden: { opacity: 0, y: 22 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.85, ease: [0.25, 0.1, 0.25, 1] } },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.85, ease: editorialEasing } },
 }
 
 const safeChild = {
@@ -88,7 +89,7 @@ export default function Hero({ preloaderDone }) {
       <motion.div
         initial={{ opacity: 0, x: -12 }}
         animate={preloaderDone ? { opacity: 1, x: 0 } : {}}
-        transition={{ duration: 0.6, ease: [0.25, 0.1, 0.25, 1] }}
+        transition={{ duration: 0.6, ease: editorialEasing }}
         style={{
           display: 'flex',
           alignItems: 'center',

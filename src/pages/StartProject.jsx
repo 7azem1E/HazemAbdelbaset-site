@@ -1,8 +1,9 @@
-import { motion } from 'framer-motion'
 import PageTransition from '../components/PageTransition'
 import BriefForm from '../components/BriefForm'
 import { CALENDLY_LINK } from '../data/contact-links'
-import { fadeUp, viewport } from '../utils/motion'
+import AnimatedTextBlock from '../components/motion/AnimatedTextBlock'
+import AnimatedSection from '../components/motion/AnimatedSection'
+import MotionButton from '../components/motion/MotionButton'
 
 export default function StartProject() {
   return (
@@ -28,22 +29,18 @@ export default function StartProject() {
           }}
         />
         <div style={{ maxWidth: '900px', margin: '0 auto', position: 'relative', zIndex: 1 }}>
-          <motion.div
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
+          <AnimatedTextBlock
             style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '2rem' }}
           >
             <div style={{ width: '30px', height: '1px', backgroundColor: 'var(--accent)' }} />
             <span style={{ color: 'var(--t28)', fontSize: '0.68rem', letterSpacing: '0.3em', textTransform: 'uppercase' }}>
               Start a Project
             </span>
-          </motion.div>
+          </AnimatedTextBlock>
 
-          <motion.h1
-            initial={{ opacity: 0, y: 40 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1], delay: 0.1 }}
+          <AnimatedTextBlock
+            as="h1"
+            delay={0.1}
             dir="rtl"
             style={{
               fontFamily: "'Cairo', sans-serif",
@@ -59,12 +56,11 @@ export default function StartProject() {
             }}
           >
             خلينا نفهم البراند الأول.
-          </motion.h1>
+          </AnimatedTextBlock>
 
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.25 }}
+          <AnimatedTextBlock
+            as="p"
+            delay={0.25}
             dir="rtl"
             style={{
               fontFamily: "'Cairo', sans-serif",
@@ -80,12 +76,11 @@ export default function StartProject() {
             }}
           >
             لو حاسس إن شكل البراند على السوشيال أقل من قيمته، ابدأ من هنا. جاوب على الأسئلة الأساسية، وبعدها نحدد أنسب خطوة.
-          </motion.p>
+          </AnimatedTextBlock>
 
-          <motion.p
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.7, delay: 0.4 }}
+          <AnimatedTextBlock
+            as="p"
+            delay={0.4}
             style={{
               color: 'var(--t28)',
               fontSize: '0.82rem',
@@ -97,33 +92,21 @@ export default function StartProject() {
             }}
           >
             This is not just a contact form. It helps me understand your brand, the current problem, and what kind of visual system you may need — before we talk.
-          </motion.p>
+          </AnimatedTextBlock>
         </div>
       </section>
 
       {/* Form section */}
-      <section style={{ padding: '6rem 4rem 8rem', borderBottom: '1px solid var(--t07)' }}>
-        <motion.div
-          variants={fadeUp}
-          initial="hidden"
-          whileInView="visible"
-          viewport={viewport}
-          style={{ maxWidth: '800px', margin: '0 auto' }}
-        >
+      <AnimatedSection style={{ padding: '6rem 4rem 8rem', borderBottom: '1px solid var(--t07)' }}>
+        <div style={{ maxWidth: '800px', margin: '0 auto' }}>
           <BriefForm />
-        </motion.div>
-      </section>
+        </div>
+      </AnimatedSection>
 
       {/* Meeting section */}
-      <section style={{ padding: '6rem 4rem 8rem' }}>
+      <AnimatedSection style={{ padding: '6rem 4rem 8rem' }}>
         <div style={{ maxWidth: '700px', margin: '0 auto' }}>
-          <motion.div
-            initial={{ opacity: 0, y: 25 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-80px' }}
-            transition={{ duration: 0.8 }}
-            style={{ textAlign: 'center' }}
-          >
+          <div style={{ textAlign: 'center' }}>
             <div
               style={{
                 display: 'flex',
@@ -169,23 +152,12 @@ export default function StartProject() {
               After submitting the brief, you can book a 20–30 minute call to review your brand needs and define the best next step together.
             </p>
 
-            <a
+            <MotionButton
               href={CALENDLY_LINK}
-              target="_blank"
-              rel="noopener noreferrer"
               style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '0.5rem',
                 padding: '1rem 2.5rem',
                 border: '1px solid rgba(var(--accent-rgb), 0.4)',
                 color: 'var(--accent)',
-                fontFamily: "'Poppins', sans-serif",
-                fontSize: '0.78rem',
-                fontWeight: 500,
-                letterSpacing: '0.2em',
-                textTransform: 'uppercase',
-                textDecoration: 'none',
                 transition: 'all 0.3s ease',
               }}
               onMouseEnter={(e) => {
@@ -200,13 +172,13 @@ export default function StartProject() {
               }}
             >
               Book a meeting ↗
-            </a>
+            </MotionButton>
             <p style={{ color: 'var(--t18)', fontSize: '0.65rem', marginTop: '1rem', letterSpacing: '0.1em' }}>
               Replace the Calendly link in contact-links.js before publishing.
             </p>
-          </motion.div>
+          </div>
         </div>
-      </section>
+      </AnimatedSection>
     </PageTransition>
   )
 }

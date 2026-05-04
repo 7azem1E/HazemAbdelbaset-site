@@ -1,12 +1,8 @@
-import { motion } from 'framer-motion'
+import AnimatedTextBlock from './motion/AnimatedTextBlock'
 
 export default function SectionHeader({ number, label, align = 'left', className = '' }) {
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 15 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-100px' }}
-      transition={{ duration: 0.6 }}
+    <AnimatedTextBlock
       style={{
         display: 'flex',
         alignItems: 'center',
@@ -39,6 +35,6 @@ export default function SectionHeader({ number, label, align = 'left', className
       >
         {label}
       </span>
-    </motion.div>
+    </AnimatedTextBlock>
   )
 }

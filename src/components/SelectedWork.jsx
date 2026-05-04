@@ -1,10 +1,10 @@
-import { motion, useReducedMotion } from 'framer-motion'
 import { Link } from 'react-router-dom'
 import { caseStudies } from '../data/case-studies'
+import AnimatedTextBlock from './motion/AnimatedTextBlock'
+import AnimatedCardGrid from './motion/AnimatedCardGrid'
+import AnimatedCard from './motion/AnimatedCard'
 
 export default function SelectedWork({ showViewAll = false }) {
-  const prefersReducedMotion = useReducedMotion()
-
   return (
     <section
       id="work"
@@ -16,39 +16,29 @@ export default function SelectedWork({ showViewAll = false }) {
       <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
         {/* Header row */}
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '5rem' }}>
-          <motion.div
-            initial={{ opacity: 0, y: 15 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-100px' }}
-            transition={{ duration: 0.6 }}
+          <AnimatedTextBlock
             style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}
           >
             <span style={{ color: 'var(--accent)', fontSize: '0.68rem', letterSpacing: '0.3em', textTransform: 'uppercase' }}>(03)</span>
             <div style={{ width: '40px', height: '1px', backgroundColor: 'var(--t18)' }} />
             <span style={{ color: 'var(--t28)', fontSize: '0.68rem', letterSpacing: '0.3em', textTransform: 'uppercase' }}>Selected Work</span>
-          </motion.div>
+          </AnimatedTextBlock>
 
-          <motion.span
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.2 }}
+          <AnimatedTextBlock
+            as="span"
+            delay={0.1}
             style={{ color: 'var(--t18)', fontSize: '0.68rem', letterSpacing: '0.25em', display: 'none' }}
             className="md-block"
           >
             {caseStudies.length} Projects
-          </motion.span>
+          </AnimatedTextBlock>
         </div>
 
         {/* Project list */}
-        <div>
+        <AnimatedCardGrid>
           {caseStudies.map((project, i) => (
-            <motion.div
+            <AnimatedCard
               key={project.slug}
-              initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 50 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-60px' }}
-              transition={{ duration: 0.85, delay: i * 0.08, ease: [0.22, 1, 0.36, 1] }}
               style={{
                 borderBottom: '1px solid var(--t07)',
                 padding: '3.5rem 4rem',
@@ -164,17 +154,14 @@ export default function SelectedWork({ showViewAll = false }) {
                 <span>View case study</span>
                 <span style={{ fontSize: '0.9rem' }}>↗</span>
               </Link>
-            </motion.div>
+            </AnimatedCard>
           ))}
-        </div>
+        </AnimatedCardGrid>
 
         {/* View all work */}
         {showViewAll && (
-          <motion.div
-            initial={{ opacity: 0, y: 15 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-60px' }}
-            transition={{ duration: 0.6, delay: 0.2 }}
+          <AnimatedTextBlock
+            delay={0.2}
             style={{ marginTop: '4rem', textAlign: 'center' }}
           >
             <Link
@@ -204,7 +191,7 @@ export default function SelectedWork({ showViewAll = false }) {
               View all work
               <span>→</span>
             </Link>
-          </motion.div>
+          </AnimatedTextBlock>
         )}
       </div>
     </section>

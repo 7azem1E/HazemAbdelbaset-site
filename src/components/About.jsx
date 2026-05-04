@@ -1,8 +1,8 @@
-import { motion, useReducedMotion } from 'framer-motion'
+import AnimatedTextBlock from './motion/AnimatedTextBlock'
+import AnimatedCardGrid from './motion/AnimatedCardGrid'
+import AnimatedCard from './motion/AnimatedCard'
 
 export default function About() {
-  const prefersReducedMotion = useReducedMotion()
-
   return (
     <section
       id="about"
@@ -12,19 +12,15 @@ export default function About() {
       }}
     >
       <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
-        <motion.div
-          initial={{ opacity: 0, y: 15 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-100px' }}
-          transition={{ duration: 0.6 }}
+        <AnimatedTextBlock
           style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginBottom: '5rem' }}
         >
           <span style={{ color: 'var(--accent)', fontSize: '0.68rem', letterSpacing: '0.3em', textTransform: 'uppercase' }}>(05)</span>
           <div style={{ width: '40px', height: '1px', backgroundColor: 'var(--t18)' }} />
           <span style={{ color: 'var(--t28)', fontSize: '0.68rem', letterSpacing: '0.3em', textTransform: 'uppercase' }}>About</span>
-        </motion.div>
+        </AnimatedTextBlock>
 
-        <div
+        <AnimatedCardGrid
           style={{
             display: 'grid',
             gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
@@ -33,12 +29,7 @@ export default function About() {
           }}
         >
           {/* Left: name + details */}
-          <motion.div
-            initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-80px' }}
-            transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-          >
+          <AnimatedCard>
             <h2
               style={{
                 color: 'var(--text)',
@@ -88,14 +79,10 @@ export default function About() {
                 </ul>
               </div>
             </div>
-          </motion.div>
+          </AnimatedCard>
 
           {/* Right: bio text */}
-          <motion.div
-            initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-80px' }}
-            transition={{ duration: 0.8, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
+          <AnimatedCard
             style={{
               borderLeft: '2px solid var(--accent)',
               paddingLeft: '2.5rem',
@@ -137,8 +124,8 @@ export default function About() {
             >
               The approach is always the same: understand the brand first, define the direction, build the system, then execute. Design that starts from strategy, not from aesthetics.
             </p>
-          </motion.div>
-        </div>
+          </AnimatedCard>
+        </AnimatedCardGrid>
       </div>
     </section>
   )

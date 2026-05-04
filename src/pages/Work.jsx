@@ -1,9 +1,12 @@
-import { motion } from 'framer-motion'
 import { Link } from 'react-router-dom'
 import { caseStudies } from '../data/case-studies'
 import PageTransition from '../components/PageTransition'
 import PageHero from '../components/PageHero'
 import CaseStudyCard from '../components/CaseStudyCard'
+import AnimatedTextBlock from '../components/motion/AnimatedTextBlock'
+import AnimatedSection from '../components/motion/AnimatedSection'
+import AnimatedCardGrid from '../components/motion/AnimatedCardGrid'
+import MotionButton from '../components/motion/MotionButton'
 
 export default function Work() {
   return (
@@ -18,13 +21,15 @@ export default function Work() {
 
       <section style={{ padding: '0 4rem 8rem', borderBottom: '1px solid var(--t07)' }}>
         <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
-          {caseStudies.map((project, i) => (
-            <CaseStudyCard key={project.slug} project={project} index={i} />
-          ))}
+          <AnimatedCardGrid>
+            {caseStudies.map((project, i) => (
+              <CaseStudyCard key={project.slug} project={project} index={i} />
+            ))}
+          </AnimatedCardGrid>
         </div>
       </section>
 
-      <section
+      <AnimatedSection
         style={{
           padding: '6rem 4rem',
           textAlign: 'center',
@@ -42,11 +47,8 @@ export default function Work() {
           }}
         />
         <div style={{ maxWidth: '700px', margin: '0 auto', position: 'relative', zIndex: 1 }}>
-          <motion.h2
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
+          <AnimatedTextBlock
+            as="h2"
             style={{
               color: 'var(--text)',
               fontFamily: "'Poppins', sans-serif",
@@ -59,12 +61,10 @@ export default function Work() {
             }}
           >
             Your brand may not need more posts.
-          </motion.h2>
-          <motion.p
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7, delay: 0.2 }}
+          </AnimatedTextBlock>
+          <AnimatedTextBlock
+            as="p"
+            delay={0.1}
             style={{
               color: 'var(--accent)',
               fontFamily: "'Poppins', sans-serif",
@@ -75,14 +75,9 @@ export default function Work() {
             }}
           >
             It may need a system.
-          </motion.p>
-          <motion.div
-            initial={{ opacity: 0, y: 15 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7, delay: 0.3 }}
-          >
-            <Link
+          </AnimatedTextBlock>
+          <AnimatedTextBlock delay={0.2}>
+            <MotionButton
               to="/start-project"
               style={{
                 display: 'inline-flex',
@@ -103,10 +98,10 @@ export default function Work() {
               onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = 'var(--btn-bg)')}
             >
               Start a project ↗
-            </Link>
-          </motion.div>
+            </MotionButton>
+          </AnimatedTextBlock>
         </div>
-      </section>
+      </AnimatedSection>
     </PageTransition>
   )
 }

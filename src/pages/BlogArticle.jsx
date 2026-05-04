@@ -1,8 +1,11 @@
 import { useParams, Link } from 'react-router-dom'
-import { motion } from 'framer-motion'
 import { blogPosts } from '../data/blog-posts'
 import PageTransition from '../components/PageTransition'
 import BlogCard from '../components/BlogCard'
+import AnimatedTextBlock from '../components/motion/AnimatedTextBlock'
+import AnimatedSection from '../components/motion/AnimatedSection'
+import AnimatedCardGrid from '../components/motion/AnimatedCardGrid'
+import MotionButton from '../components/motion/MotionButton'
 
 export default function BlogArticle() {
   const { slug } = useParams()
@@ -46,12 +49,7 @@ export default function BlogArticle() {
           }}
         />
         <div style={{ maxWidth: '800px', margin: '0 auto', position: 'relative', zIndex: 1 }}>
-          <motion.div
-            initial={{ opacity: 0, x: -10 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.5 }}
-            style={{ marginBottom: '3rem' }}
-          >
+          <AnimatedTextBlock style={{ marginBottom: '3rem' }}>
             <Link
               to="/blog"
               style={{
@@ -67,13 +65,11 @@ export default function BlogArticle() {
             >
               ← Blog
             </Link>
-          </motion.div>
+          </AnimatedTextBlock>
 
           {/* Meta */}
-          <motion.div
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.1 }}
+          <AnimatedTextBlock
+            delay={0.1}
             style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginBottom: '1.5rem', flexWrap: 'wrap' }}
           >
             <span style={{ color: 'var(--accent)', fontSize: '0.62rem', letterSpacing: '0.25em', textTransform: 'uppercase', fontWeight: 500 }}>
@@ -87,13 +83,12 @@ export default function BlogArticle() {
             <span style={{ color: 'var(--t28)', fontSize: '0.62rem', letterSpacing: '0.12em' }}>
               {new Date(post.date).toLocaleDateString('en-US', { year: 'numeric', month: 'long' })}
             </span>
-          </motion.div>
+          </AnimatedTextBlock>
 
           {/* Arabic title */}
-          <motion.h1
-            initial={{ opacity: 0, y: 35 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1], delay: 0.15 }}
+          <AnimatedTextBlock
+            as="h1"
+            delay={0.15}
             dir="rtl"
             style={{
               fontFamily: "'Cairo', sans-serif",
@@ -109,12 +104,11 @@ export default function BlogArticle() {
             }}
           >
             {post.titleAr}
-          </motion.h1>
+          </AnimatedTextBlock>
 
-          <motion.p
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.6, delay: 0.3 }}
+          <AnimatedTextBlock
+            as="p"
+            delay={0.3}
             style={{
               color: 'var(--t40)',
               fontSize: 'clamp(0.82rem, 1.1vw, 0.95rem)',
@@ -124,18 +118,15 @@ export default function BlogArticle() {
             }}
           >
             {post.excerptEn}
-          </motion.p>
+          </AnimatedTextBlock>
         </div>
       </section>
 
       {/* Article body */}
       <section style={{ padding: '5rem 4rem', borderBottom: '1px solid var(--t07)' }}>
         <div style={{ maxWidth: '680px', margin: '0 auto' }}>
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7 }}
+          <AnimatedTextBlock
+            as="p"
             dir="rtl"
             style={{
               fontFamily: "'Cairo', sans-serif",
@@ -149,15 +140,12 @@ export default function BlogArticle() {
             }}
           >
             {post.content.intro}
-          </motion.p>
+          </AnimatedTextBlock>
 
           {post.content.body.map((para, i) => (
-            <motion.p
+            <AnimatedTextBlock
               key={i}
-              initial={{ opacity: 0, y: 15 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-40px' }}
-              transition={{ duration: 0.7, delay: i * 0.05 }}
+              as="p"
               dir="rtl"
               style={{
                 fontFamily: "'Cairo', sans-serif",
@@ -172,14 +160,10 @@ export default function BlogArticle() {
               }}
             >
               {para}
-            </motion.p>
+            </AnimatedTextBlock>
           ))}
 
-          <motion.div
-            initial={{ opacity: 0, y: 15 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7 }}
+          <AnimatedTextBlock
             style={{
               borderLeft: '2px solid var(--accent)',
               paddingLeft: '1.5rem',
@@ -202,7 +186,7 @@ export default function BlogArticle() {
             >
               {post.content.conclusion}
             </p>
-          </motion.div>
+          </AnimatedTextBlock>
         </div>
       </section>
 
@@ -221,45 +205,41 @@ export default function BlogArticle() {
             >
               Related articles
             </p>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: '1rem' }}>
+            <AnimatedCardGrid style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: '1rem' }}>
               {related.map((p, i) => (
                 <BlogCard key={p.slug} post={p} index={i} />
               ))}
-            </div>
+            </AnimatedCardGrid>
           </div>
         </section>
       )}
 
       {/* CTA */}
-      <section style={{ padding: '6rem 4rem', textAlign: 'center' }}>
+      <AnimatedSection style={{ padding: '6rem 4rem', textAlign: 'center' }}>
         <div style={{ maxWidth: '600px', margin: '0 auto' }}>
-          <p style={{ color: 'var(--t40)', fontSize: '1rem', fontWeight: 300, lineHeight: 1.7, margin: '0 0 2rem 0' }}>
-            If this thinking resonates, your brand might need a visual system — not just better posts.
-          </p>
-          <Link
-            to="/start-project"
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '0.5rem',
-              padding: '0.95rem 2.2rem',
-              backgroundColor: 'var(--btn-bg)',
-              color: 'var(--btn-text)',
-              fontFamily: "'Poppins', sans-serif",
-              fontSize: '0.75rem',
-              fontWeight: 600,
-              letterSpacing: '0.2em',
-              textTransform: 'uppercase',
-              textDecoration: 'none',
-              transition: 'background-color 0.3s ease',
-            }}
-            onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = 'var(--btn-hover)')}
-            onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = 'var(--btn-bg)')}
+          <AnimatedTextBlock
+            as="p"
+            style={{ color: 'var(--t40)', fontSize: '1rem', fontWeight: 300, lineHeight: 1.7, margin: '0 0 2rem 0' }}
           >
-            Start a project ↗
-          </Link>
+            If this thinking resonates, your brand might need a visual system — not just better posts.
+          </AnimatedTextBlock>
+          <AnimatedTextBlock delay={0.1}>
+            <MotionButton
+              to="/start-project"
+              style={{
+                padding: '0.95rem 2.2rem',
+                backgroundColor: 'var(--btn-bg)',
+                color: 'var(--btn-text)',
+                transition: 'background-color 0.3s ease',
+              }}
+              onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = 'var(--btn-hover)')}
+              onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = 'var(--btn-bg)')}
+            >
+              Start a project ↗
+            </MotionButton>
+          </AnimatedTextBlock>
         </div>
-      </section>
+      </AnimatedSection>
     </PageTransition>
   )
 }

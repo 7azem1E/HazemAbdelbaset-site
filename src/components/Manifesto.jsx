@@ -1,4 +1,6 @@
-import { motion, useReducedMotion } from 'framer-motion'
+import AnimatedTextBlock from './motion/AnimatedTextBlock'
+import AnimatedCardGrid from './motion/AnimatedCardGrid'
+import AnimatedCard from './motion/AnimatedCard'
 
 const statements = [
   {
@@ -17,11 +19,7 @@ const statements = [
 
 function SectionLabel({ number, label }) {
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 15 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-100px' }}
-      transition={{ duration: 0.6 }}
+    <AnimatedTextBlock
       style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginBottom: '5rem' }}
     >
       <span style={{ color: 'var(--accent)', fontSize: '0.68rem', letterSpacing: '0.3em', textTransform: 'uppercase' }}>
@@ -31,13 +29,11 @@ function SectionLabel({ number, label }) {
       <span style={{ color: 'var(--t28)', fontSize: '0.68rem', letterSpacing: '0.3em', textTransform: 'uppercase' }}>
         {label}
       </span>
-    </motion.div>
+    </AnimatedTextBlock>
   )
 }
 
 export default function Manifesto() {
-  const prefersReducedMotion = useReducedMotion()
-
   return (
     <section
       id="manifesto"
@@ -48,14 +44,10 @@ export default function Manifesto() {
     >
       <div style={{ maxWidth: '1100px', margin: '0 auto' }}>
         <SectionLabel number="01" label="Manifesto" />
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '0' }}>
+        <AnimatedCardGrid style={{ display: 'flex', flexDirection: 'column', gap: '0' }}>
           {statements.map((stmt, i) => (
-            <motion.div
+            <AnimatedCard
               key={i}
-              initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 45 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-70px' }}
-              transition={{ duration: 0.9, delay: i * 0.08, ease: [0.22, 1, 0.36, 1] }}
               dir="rtl"
               style={{
                 borderBottom: i < statements.length - 1 ? '1px solid var(--t07)' : 'none',
@@ -91,9 +83,9 @@ export default function Manifesto() {
               >
                 {stmt.en}
               </p>
-            </motion.div>
+            </AnimatedCard>
           ))}
-        </div>
+        </AnimatedCardGrid>
       </div>
     </section>
   )
