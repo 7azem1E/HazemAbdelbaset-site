@@ -39,7 +39,7 @@ export default function Blog() {
                 key={cat}
                 onClick={() => setActiveCategory(cat)}
                 style={{
-                  padding: '0.4rem 1rem',
+                  padding: '0.6rem 1.25rem',
                   fontSize: '0.65rem',
                   letterSpacing: '0.2em',
                   textTransform: 'uppercase',
@@ -106,8 +106,8 @@ export default function Blog() {
               <AnimatedCardGrid
                 style={{
                   display: 'grid',
-                  gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))',
-                  gap: '1px',
+                  gridTemplateColumns: 'repeat(auto-fill, minmax(340px, 1fr))',
+                  gap: '2px',
                   backgroundColor: 'var(--grid-gap)',
                 }}
               >

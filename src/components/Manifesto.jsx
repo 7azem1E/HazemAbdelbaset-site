@@ -43,7 +43,7 @@ export default function Manifesto() {
       }}
     >
       <div style={{ maxWidth: '1100px', margin: '0 auto' }}>
-        <SectionLabel number="01" label="Manifesto" />
+        <SectionLabel number="01" label="Philosophy" />
         <AnimatedCardGrid style={{ display: 'flex', flexDirection: 'column', gap: '0' }}>
           {statements.map((stmt, i) => (
             <AnimatedCard

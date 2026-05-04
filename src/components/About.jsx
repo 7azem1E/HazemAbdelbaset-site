@@ -1,6 +1,7 @@
 import AnimatedTextBlock from './motion/AnimatedTextBlock'
 import AnimatedCardGrid from './motion/AnimatedCardGrid'
 import AnimatedCard from './motion/AnimatedCard'
+import EditorialImage from './motion/EditorialImage'
 
 export default function About() {
   return (
@@ -21,14 +22,24 @@ export default function About() {
         </AnimatedTextBlock>
 
         <AnimatedCardGrid
+          className="about-grid"
           style={{
             display: 'grid',
             gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
-            gap: '5rem',
+            gap: '3rem',
             alignItems: 'start',
           }}
         >
-          {/* Left: name + details */}
+          {/* Column 1: Portrait */}
+          <AnimatedCard>
+            <EditorialImage 
+              src="/images/hazem-portrait-01.jpg" 
+              alt="Hazem Abdelbaset Portrait"
+              aspectRatio="3/4"
+            />
+          </AnimatedCard>
+
+          {/* Column 2: name + details */}
           <AnimatedCard>
             <h2
               style={{

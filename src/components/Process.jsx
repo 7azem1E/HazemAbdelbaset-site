@@ -42,9 +42,9 @@ export default function Process() {
         <AnimatedTextBlock
           style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginBottom: '3rem' }}
         >
-          <span style={{ color: 'var(--accent)', fontSize: '0.68rem', letterSpacing: '0.3em', textTransform: 'uppercase' }}>(04)</span>
+          <span style={{ color: 'var(--accent)', fontSize: '0.68rem', letterSpacing: '0.3em', textTransform: 'uppercase' }}>(02)</span>
           <div style={{ width: '40px', height: '1px', backgroundColor: 'var(--t18)' }} />
-          <span style={{ color: 'var(--t28)', fontSize: '0.68rem', letterSpacing: '0.3em', textTransform: 'uppercase' }}>Process</span>
+          <span style={{ color: 'var(--t28)', fontSize: '0.68rem', letterSpacing: '0.3em', textTransform: 'uppercase' }}>The Method</span>
         </AnimatedTextBlock>
 
         <AnimatedTextBlock
@@ -61,7 +61,7 @@ export default function Process() {
             margin: '0 0 5rem 0',
           }}
         >
-          How I Work
+          My Method
         </AnimatedTextBlock>
 
         <AnimatedCardGrid

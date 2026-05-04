@@ -217,14 +217,15 @@ export default function Hero({ preloaderDone }) {
             <p
               style={{
                 fontFamily: "'Cairo', sans-serif",
-                fontSize: 'clamp(1.05rem, 1.9vw, 1.55rem)',
-                lineHeight: 2.05,
-                color: 'var(--t85)',
+                fontSize: 'clamp(1.2rem, 2.5vw, 1.8rem)',
+                lineHeight: 1.8,
+                color: 'var(--text)',
                 textAlign: 'right',
-                fontWeight: 400,
+                fontWeight: 600,
                 margin: 0,
                 wordBreak: 'break-word',
                 overflowWrap: 'break-word',
+                letterSpacing: '-0.01em',
               }}
             >
               أنا لا أصمم بوستات.
@@ -239,13 +240,14 @@ export default function Hero({ preloaderDone }) {
           <motion.p
             variants={prefersReducedMotion ? safeChild : fadeUp}
             style={{
-              color: 'var(--t40)',
-              fontSize: 'clamp(0.8rem, 1vw, 0.9rem)',
+              color: 'var(--t55)',
+              fontSize: 'clamp(0.85rem, 1.2vw, 0.95rem)',
               lineHeight: 1.9,
               fontWeight: 300,
-              margin: 0,
-              borderLeft: '1px solid var(--t10)',
-              paddingLeft: '1rem',
+              margin: '0 0 1rem 0',
+              borderLeft: '1px solid var(--t18)',
+              paddingLeft: '1.25rem',
+              maxWidth: '480px',
             }}
           >
             Social media systems, campaign visuals, and selected brand identity

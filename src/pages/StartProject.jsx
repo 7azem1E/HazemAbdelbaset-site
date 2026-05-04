@@ -4,6 +4,7 @@ import { CALENDLY_LINK } from '../data/contact-links'
 import AnimatedTextBlock from '../components/motion/AnimatedTextBlock'
 import AnimatedSection from '../components/motion/AnimatedSection'
 import MotionButton from '../components/motion/MotionButton'
+import EditorialImage from '../components/motion/EditorialImage'
 
 export default function StartProject() {
   return (
@@ -78,21 +79,33 @@ export default function StartProject() {
             لو حاسس إن شكل البراند على السوشيال أقل من قيمته، ابدأ من هنا. جاوب على الأسئلة الأساسية، وبعدها نحدد أنسب خطوة.
           </AnimatedTextBlock>
 
-          <AnimatedTextBlock
-            as="p"
-            delay={0.4}
-            style={{
-              color: 'var(--t28)',
-              fontSize: '0.82rem',
-              lineHeight: 1.7,
-              fontWeight: 300,
-              borderLeft: '1px solid var(--t10)',
-              paddingLeft: '1rem',
-              maxWidth: '500px',
-            }}
-          >
-            This is not just a contact form. It helps me understand your brand, the current problem, and what kind of visual system you may need — before we talk.
-          </AnimatedTextBlock>
+          <div style={{ display: 'flex', alignItems: 'flex-start', gap: '2rem', marginTop: '3rem' }}>
+            <AnimatedSection delay={0.35} style={{ flexShrink: 0, width: '120px' }}>
+              <EditorialImage 
+                src="/images/hazem-portrait-02.jpg" 
+                alt="Hazem Smiling"
+                aspectRatio="1/1"
+                style={{ borderRadius: '50%' }}
+              />
+            </AnimatedSection>
+            
+            <AnimatedTextBlock
+              as="p"
+              delay={0.4}
+              style={{
+                color: 'var(--t28)',
+                fontSize: '0.82rem',
+                lineHeight: 1.7,
+                fontWeight: 300,
+                borderLeft: '1px solid var(--t10)',
+                paddingLeft: '1rem',
+                maxWidth: '500px',
+                marginTop: '1rem'
+              }}
+            >
+              This is not just a contact form. It helps me understand your brand, the current problem, and what kind of visual system you may need — before we talk.
+            </AnimatedTextBlock>
+          </div>
         </div>
       </section>
 

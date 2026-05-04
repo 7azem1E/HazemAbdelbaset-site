@@ -34,9 +34,9 @@ export default function Home() {
         <Hero preloaderDone={preloaderDone} />
         <MarqueeStrip />
         <Manifesto />
+        <Process />
         <Services />
         <SelectedWork showViewAll />
-        <Process />
         <About />
         <CTASection />
       </PageTransition>

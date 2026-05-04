@@ -124,19 +124,20 @@ export default function BlogArticle() {
 
       {/* Article body */}
       <section style={{ padding: '5rem 4rem', borderBottom: '1px solid var(--t07)' }}>
-        <div style={{ maxWidth: '680px', margin: '0 auto' }}>
+        <div style={{ maxWidth: '640px', margin: '0 auto' }}>
           <AnimatedTextBlock
             as="p"
             dir="rtl"
             style={{
               fontFamily: "'Cairo', sans-serif",
               color: 'var(--t85)',
-              fontSize: 'clamp(1rem, 1.5vw, 1.15rem)',
-              lineHeight: 2,
+              fontSize: 'clamp(1.1rem, 2vw, 1.35rem)',
+              lineHeight: 1.9,
               textAlign: 'right',
-              margin: '0 0 2.5rem 0',
+              margin: '0 0 3rem 0',
               wordBreak: 'break-word',
               overflowWrap: 'break-word',
+              fontWeight: 400,
             }}
           >
             {post.content.intro}
@@ -149,11 +150,11 @@ export default function BlogArticle() {
               dir="rtl"
               style={{
                 fontFamily: "'Cairo', sans-serif",
-                color: 'var(--t55)',
-                fontSize: 'clamp(0.92rem, 1.3vw, 1.05rem)',
-                lineHeight: 2,
+                color: 'var(--text)',
+                fontSize: 'clamp(0.95rem, 1.4vw, 1.1rem)',
+                lineHeight: 2.1,
                 textAlign: 'right',
-                margin: '0 0 1.75rem 0',
+                margin: '0 0 2rem 0',
                 wordBreak: 'break-word',
                 overflowWrap: 'break-word',
                 fontWeight: 300,
@@ -167,7 +168,7 @@ export default function BlogArticle() {
             style={{
               borderLeft: '2px solid var(--accent)',
               paddingLeft: '1.5rem',
-              marginTop: '3rem',
+              marginTop: '4rem',
             }}
           >
             <p

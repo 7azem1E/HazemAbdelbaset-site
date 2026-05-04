@@ -7,6 +7,7 @@ import AnimatedTextBlock from '../components/motion/AnimatedTextBlock'
 import AnimatedSection from '../components/motion/AnimatedSection'
 import AnimatedCardGrid from '../components/motion/AnimatedCardGrid'
 import MotionButton from '../components/motion/MotionButton'
+import EditorialImage from '../components/motion/EditorialImage'
 
 export default function Contact() {
   return (
@@ -61,25 +62,35 @@ export default function Contact() {
             خلينا نتكلم.
           </AnimatedTextBlock>
 
-          <AnimatedTextBlock
-            as="p"
-            delay={0.25}
-            dir="rtl"
-            style={{
-              fontFamily: "'Cairo', sans-serif",
-              color: 'var(--t55)',
-              fontSize: 'clamp(0.95rem, 1.4vw, 1.15rem)',
-              lineHeight: 1.95,
-              textAlign: 'right',
-              margin: '0 0 1.5rem 0',
-              maxWidth: '600px',
-              marginLeft: 'auto',
-              wordBreak: 'break-word',
-              overflowWrap: 'break-word',
-            }}
-          >
-            لو عندك سؤال، تعاون، أو حابب تبدأ الكلام بشكل أبسط قبل ما تبعت بريف كامل، تقدر تتواصل من هنا.
-          </AnimatedTextBlock>
+          <div style={{ display: 'flex', alignItems: 'flex-start', gap: '2rem', marginTop: '3rem' }}>
+            <AnimatedSection delay={0.35} style={{ flexShrink: 0, width: '100px' }}>
+              <EditorialImage 
+                src="/images/hazem-portrait-02.jpg" 
+                alt="Hazem Smiling"
+                aspectRatio="1/1"
+                style={{ borderRadius: '50%' }}
+              />
+            </AnimatedSection>
+
+            <AnimatedTextBlock
+              as="p"
+              delay={0.25}
+              dir="rtl"
+              style={{
+                fontFamily: "'Cairo', sans-serif",
+                color: 'var(--t55)',
+                fontSize: 'clamp(0.95rem, 1.4vw, 1.15rem)',
+                lineHeight: 1.95,
+                textAlign: 'right',
+                margin: 0,
+                maxWidth: '600px',
+                wordBreak: 'break-word',
+                overflowWrap: 'break-word',
+              }}
+            >
+              لو عندك سؤال، تعاون، أو حابب تبدأ الكلام بشكل أبسط قبل ما تبعت بريف كامل، تقدر تتواصل من هنا.
+            </AnimatedTextBlock>
+          </div>
         </div>
       </section>
 

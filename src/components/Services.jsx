@@ -52,11 +52,11 @@ export default function Services() {
     >
       <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
         <AnimatedTextBlock
-          style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginBottom: '3rem' }}
+          style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginBottom: '5rem' }}
         >
-          <span style={{ color: 'var(--accent)', fontSize: '0.68rem', letterSpacing: '0.3em', textTransform: 'uppercase' }}>(02)</span>
+          <span style={{ color: 'var(--accent)', fontSize: '0.68rem', letterSpacing: '0.3em', textTransform: 'uppercase' }}>(03)</span>
           <div style={{ width: '40px', height: '1px', backgroundColor: 'var(--t18)' }} />
-          <span style={{ color: 'var(--t28)', fontSize: '0.68rem', letterSpacing: '0.3em', textTransform: 'uppercase' }}>Services</span>
+          <span style={{ color: 'var(--t28)', fontSize: '0.68rem', letterSpacing: '0.3em', textTransform: 'uppercase' }}>Expertise</span>
         </AnimatedTextBlock>
 
         <AnimatedTextBlock as="h2" delay={0.1}

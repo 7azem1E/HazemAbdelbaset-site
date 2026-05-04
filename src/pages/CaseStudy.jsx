@@ -7,6 +7,7 @@ import AnimatedSection from '../components/motion/AnimatedSection'
 import AnimatedCardGrid from '../components/motion/AnimatedCardGrid'
 import AnimatedCard from '../components/motion/AnimatedCard'
 import MotionButton from '../components/motion/MotionButton'
+import EditorialImage from '../components/motion/EditorialImage'
 
 function NotFound() {
   return (
@@ -15,44 +16,6 @@ function NotFound() {
       <Link to="/work" style={{ color: 'var(--accent)', fontSize: '0.82rem', textDecoration: 'none', letterSpacing: '0.15em' }}>
         ← Back to work
       </Link>
-    </div>
-  )
-}
-
-function PlaceholderVisual({ label, color = 'var(--accent)', height = '400px' }) {
-  return (
-    <div
-      style={{
-        width: '100%',
-        height,
-        backgroundColor: 'var(--surface)',
-        border: '1px solid var(--t07)',
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        position: 'relative',
-        overflow: 'hidden',
-      }}
-    >
-      <div
-        style={{
-          position: 'absolute',
-          inset: 0,
-          background: `radial-gradient(circle at 30% 50%, ${color}18, transparent 60%)`,
-        }}
-      />
-      <p
-        style={{
-          color: 'var(--t28)',
-          fontSize: '0.65rem',
-          letterSpacing: '0.3em',
-          textTransform: 'uppercase',
-          position: 'relative',
-          zIndex: 1,
-        }}
-      >
-        {label}
-      </p>
     </div>
   )
 }
@@ -180,20 +143,24 @@ export default function CaseStudy() {
       <div style={{ maxWidth: '1000px', margin: '0 auto', padding: '0 4rem' }}>
         {/* Hero visual */}
         <AnimatedSection style={{ margin: '5rem 0' }}>
-          <PlaceholderVisual label="Project Hero Visual" color={project.color} height="500px" />
+          <EditorialImage 
+            src="/images/placeholder-hero.jpg" 
+            alt="Project Hero Visual" 
+            aspectRatio="16/9" 
+          />
         </AnimatedSection>
 
         {/* Problem */}
-        <section style={{ marginBottom: '5rem', paddingBottom: '5rem', borderBottom: '1px solid var(--t07)' }}>
+        <section style={{ marginBottom: '6rem', paddingBottom: '6rem', borderBottom: '1px solid var(--t07)' }}>
           <SectionHeader number="01" label="The Problem" />
           <AnimatedTextBlock
             as="p"
             style={{
-              color: 'var(--t70)',
-              fontSize: 'clamp(0.95rem, 1.4vw, 1.15rem)',
-              lineHeight: 1.9,
-              fontWeight: 300,
-              maxWidth: '680px',
+              color: 'var(--text)',
+              fontSize: 'clamp(1.2rem, 2.5vw, 1.8rem)',
+              lineHeight: 1.6,
+              fontWeight: 400,
+              maxWidth: '800px',
             }}
           >
             {project.problem}
@@ -201,17 +168,25 @@ export default function CaseStudy() {
         </section>
 
         {/* Approach */}
-        <section style={{ marginBottom: '5rem', paddingBottom: '5rem', borderBottom: '1px solid var(--t07)' }}>
+        <section style={{ marginBottom: '6rem', paddingBottom: '6rem', borderBottom: '1px solid var(--t07)' }}>
           <SectionHeader number="02" label="The Approach" />
-          <AnimatedCardGrid style={{ display: 'flex', flexDirection: 'column', gap: '0' }}>
+          <AnimatedCardGrid 
+            style={{ 
+              display: 'grid', 
+              gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', 
+              gap: '2px',
+              backgroundColor: 'var(--t07)'
+            }}
+          >
             {project.approach.map((step, i) => (
               <AnimatedCard
                 key={step.step}
                 style={{
                   display: 'flex',
-                  gap: '2.5rem',
-                  padding: '2.5rem 0',
-                  borderBottom: i < project.approach.length - 1 ? '1px solid var(--t07)' : 'none',
+                  flexDirection: 'column',
+                  gap: '1.5rem',
+                  padding: '3rem',
+                  backgroundColor: 'var(--bg)',
                   alignItems: 'flex-start',
                 }}
               >
@@ -220,11 +195,9 @@ export default function CaseStudy() {
                     color: 'var(--accent-strong)',
                     fontFamily: "'Poppins', sans-serif",
                     fontWeight: 700,
-                    fontSize: 'clamp(2rem, 3vw, 2.8rem)',
+                    fontSize: 'clamp(2.5rem, 4vw, 3.5rem)',
                     lineHeight: 1,
                     letterSpacing: '-0.03em',
-                    flexShrink: 0,
-                    minWidth: '60px',
                   }}
                 >
                   {String(i + 1).padStart(2, '0')}
@@ -238,15 +211,15 @@ export default function CaseStudy() {
                       fontSize: '1rem',
                       textTransform: 'uppercase',
                       letterSpacing: '0.1em',
-                      margin: '0 0 0.75rem 0',
+                      margin: '0 0 1rem 0',
                     }}
                   >
                     {step.step}
                   </h3>
                   <p
                     style={{
-                      color: 'var(--t55)',
-                      fontSize: '0.92rem',
+                      color: 'var(--t70)',
+                      fontSize: '0.95rem',
                       lineHeight: 1.8,
                       fontWeight: 300,
                       margin: 0,
@@ -261,17 +234,14 @@ export default function CaseStudy() {
         </section>
 
         {/* Visuals */}
-        <section style={{ marginBottom: '5rem', paddingBottom: '5rem', borderBottom: '1px solid var(--t07)' }}>
+        <section style={{ marginBottom: '6rem', paddingBottom: '6rem', borderBottom: '1px solid var(--t07)' }}>
           <SectionHeader number="03" label="Selected Visuals" />
-          <AnimatedCardGrid style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '1rem' }}>
+          <AnimatedCardGrid style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '3rem' }}>
             <AnimatedCard>
-              <PlaceholderVisual label="Visual 01" color={project.color} height="320px" />
+              <EditorialImage src="/images/placeholder-01.jpg" alt="Visual 01" aspectRatio="4/5" />
             </AnimatedCard>
             <AnimatedCard>
-              <PlaceholderVisual label="Visual 02" color={project.color} height="320px" />
-            </AnimatedCard>
-            <AnimatedCard>
-              <PlaceholderVisual label="Visual 03" color={project.color} height="320px" />
+              <EditorialImage src="/images/placeholder-02.jpg" alt="Visual 02" aspectRatio="4/5" />
             </AnimatedCard>
           </AnimatedCardGrid>
           <AnimatedTextBlock
