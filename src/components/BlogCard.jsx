@@ -7,24 +7,26 @@ export default function BlogCard({ post, index = 0, featured = false }) {
       as="article"
       className="blog-card"
       style={{
-        backgroundColor: 'var(--bg)',
-        border: '1px solid var(--t07)',
-        padding: featured ? '2.5rem' : '2rem',
+        backgroundColor: 'transparent',
+        borderTop: '1px solid var(--t07)',
+        padding: featured ? '4rem 0' : '4rem 0',
         display: 'flex',
         flexDirection: 'column',
         gap: '1rem',
         position: 'relative',
         overflow: 'hidden',
-        transition: 'border-color 0.3s ease, background-color 0.3s ease',
+        transition: 'background-color 0.3s ease, padding-left 0.3s ease',
         cursor: 'pointer',
       }}
       onMouseEnter={(e) => {
-        e.currentTarget.style.borderColor = 'rgba(var(--accent-rgb), 0.25)'
         e.currentTarget.style.backgroundColor = 'var(--surface)'
+        e.currentTarget.style.paddingLeft = '1.5rem'
+        e.currentTarget.style.paddingRight = '1.5rem'
       }}
       onMouseLeave={(e) => {
-        e.currentTarget.style.borderColor = 'var(--t07)'
-        e.currentTarget.style.backgroundColor = 'var(--bg)'
+        e.currentTarget.style.backgroundColor = 'transparent'
+        e.currentTarget.style.paddingLeft = '0'
+        e.currentTarget.style.paddingRight = '0'
       }}
     >
       <div

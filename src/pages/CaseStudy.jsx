@@ -233,9 +233,31 @@ export default function CaseStudy() {
           </AnimatedCardGrid>
         </section>
 
+        {/* System Overview */}
+        <section style={{ marginBottom: '6rem', paddingBottom: '6rem', borderBottom: '1px solid var(--t07)' }}>
+          <SectionHeader number="03" label="System Overview" />
+          <AnimatedCardGrid style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '3rem' }}>
+             <AnimatedCard>
+                <h4 style={{ color: 'var(--text)', fontSize: '0.7rem', textTransform: 'uppercase', letterSpacing: '0.2em', marginBottom: '1.5rem', fontWeight: 600 }}>Typography</h4>
+                <div style={{ padding: '3rem', backgroundColor: 'var(--bg)', border: '1px solid var(--t07)', display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+                    <span style={{ fontSize: '4rem', lineHeight: 1, fontFamily: 'serif', color: 'var(--text)' }}>Aa</span>
+                    <span style={{ fontSize: '0.65rem', color: 'var(--t40)', letterSpacing: '0.2em', textTransform: 'uppercase' }}>Primary Typeface</span>
+                </div>
+             </AnimatedCard>
+             <AnimatedCard>
+                <h4 style={{ color: 'var(--text)', fontSize: '0.7rem', textTransform: 'uppercase', letterSpacing: '0.2em', marginBottom: '1.5rem', fontWeight: 600 }}>Color Palette</h4>
+                <div style={{ display: 'flex', gap: '1rem', padding: '3rem', backgroundColor: 'var(--bg)', border: '1px solid var(--t07)' }}>
+                    <div style={{ width: '3rem', height: '3rem', borderRadius: '50%', backgroundColor: 'var(--text)', border: '1px solid var(--t18)' }} />
+                    <div style={{ width: '3rem', height: '3rem', borderRadius: '50%', backgroundColor: 'var(--accent)', border: '1px solid var(--t18)' }} />
+                    <div style={{ width: '3rem', height: '3rem', borderRadius: '50%', backgroundColor: 'var(--t18)', border: '1px solid var(--t18)' }} />
+                </div>
+             </AnimatedCard>
+          </AnimatedCardGrid>
+        </section>
+
         {/* Visuals */}
         <section style={{ marginBottom: '6rem', paddingBottom: '6rem', borderBottom: '1px solid var(--t07)' }}>
-          <SectionHeader number="03" label="Selected Visuals" />
+          <SectionHeader number="04" label="Selected Visuals" />
           <AnimatedCardGrid style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '3rem' }}>
             <AnimatedCard>
               <EditorialImage src="/images/placeholder-01.jpg" alt="Visual 01" aspectRatio="4/5" />
@@ -261,7 +283,7 @@ export default function CaseStudy() {
 
         {/* Outcome */}
         <section style={{ marginBottom: '5rem', paddingBottom: '5rem', borderBottom: '1px solid var(--t07)' }}>
-          <SectionHeader number="04" label="What Changed" />
+          <SectionHeader number="05" label="What Changed" />
           <AnimatedTextBlock
             as="p"
             style={{

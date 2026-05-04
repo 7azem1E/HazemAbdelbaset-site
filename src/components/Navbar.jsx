@@ -85,47 +85,49 @@ export default function Navbar() {
           margin: '0 auto',
         }}
       >
-        {/* Brand monogram */}
-        <Link
-          to="/"
-          style={{
-            textDecoration: 'none',
-            display: 'flex',
-            alignItems: 'baseline',
-            gap: '0.05em',
-          }}
-        >
-          <span
+        {/* Left: Brand monogram */}
+        <div style={{ flex: 1, display: 'flex', justifyContent: 'flex-start' }}>
+          <Link
+            to="/"
             style={{
-              color: 'var(--text)',
-              fontFamily: "'Poppins', sans-serif",
-              fontSize: '0.95rem',
-              letterSpacing: '0.22em',
-              textTransform: 'uppercase',
-              fontWeight: 600,
-              lineHeight: 1,
-              transition: 'color 0.2s ease',
+              textDecoration: 'none',
+              display: 'flex',
+              alignItems: 'baseline',
+              gap: '0.05em',
             }}
           >
-            HA
-          </span>
-          <span
-            style={{
-              color: 'var(--accent)',
-              fontFamily: "'Poppins', sans-serif",
-              fontSize: '0.95rem',
-              fontWeight: 700,
-              lineHeight: 1,
-              letterSpacing: 0,
-            }}
-          >
-            .
-          </span>
-        </Link>
+            <span
+              style={{
+                color: 'var(--text)',
+                fontFamily: "'Poppins', sans-serif",
+                fontSize: '0.95rem',
+                letterSpacing: '0.22em',
+                textTransform: 'uppercase',
+                fontWeight: 600,
+                lineHeight: 1,
+                transition: 'color 0.2s ease',
+              }}
+            >
+              HA
+            </span>
+            <span
+              style={{
+                color: 'var(--accent)',
+                fontFamily: "'Poppins', sans-serif",
+                fontSize: '0.95rem',
+                fontWeight: 700,
+                lineHeight: 1,
+                letterSpacing: 0,
+              }}
+            >
+              .
+            </span>
+          </Link>
+        </div>
 
-        {/* Desktop nav */}
+        {/* Center: Desktop nav */}
         <nav style={{ display: 'none' }} id="desktop-nav">
-          {navLinks.map((link) => (
+          {navLinks.filter(link => link.label !== 'Blog').map((link) => (
             <NavLink key={link.to} to={link.to}>
               {link.label}
             </NavLink>
@@ -160,15 +162,11 @@ export default function Navbar() {
           >
             Start a Project ↗
           </Link>
-
-          <ThemeToggle />
         </nav>
 
-        {/* Mobile right side: toggle + hamburger */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
-          <div id="mobile-theme-toggle">
-            <ThemeToggle />
-          </div>
+        {/* Right: Theme toggle + Hamburger */}
+        <div style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'flex-end', gap: '1.5rem' }}>
+          <ThemeToggle />
           <button
             style={{
               background: 'transparent',
@@ -176,33 +174,33 @@ export default function Navbar() {
               cursor: 'pointer',
               display: 'flex',
               flexDirection: 'column',
-              gap: '5px',
-              padding: '6px',
+              gap: '6px',
+              padding: '4px',
             }}
             onClick={() => setMenuOpen(!menuOpen)}
             aria-label="Toggle menu"
             aria-expanded={menuOpen}
           >
             <motion.span
-              animate={menuOpen ? { rotate: 45, y: 6 } : { rotate: 0, y: 0 }}
+              animate={menuOpen ? { rotate: 45, y: 7 } : { rotate: 0, y: 0 }}
               transition={{ duration: 0.3 }}
-              style={{ width: '24px', height: '1px', backgroundColor: 'var(--text)', display: 'block' }}
+              style={{ width: '28px', height: '1px', backgroundColor: 'var(--text)', display: 'block' }}
             />
             <motion.span
               animate={menuOpen ? { opacity: 0 } : { opacity: 1 }}
               transition={{ duration: 0.2 }}
-              style={{ width: '16px', height: '1px', backgroundColor: 'var(--text)', display: 'block' }}
+              style={{ width: '20px', height: '1px', backgroundColor: 'var(--text)', display: 'block' }}
             />
             <motion.span
-              animate={menuOpen ? { rotate: -45, y: -6 } : { rotate: 0, y: 0 }}
+              animate={menuOpen ? { rotate: -45, y: -7 } : { rotate: 0, y: 0 }}
               transition={{ duration: 0.3 }}
-              style={{ width: '24px', height: '1px', backgroundColor: 'var(--text)', display: 'block' }}
+              style={{ width: '28px', height: '1px', backgroundColor: 'var(--text)', display: 'block' }}
             />
           </button>
         </div>
       </div>
 
-      {/* Mobile overlay menu */}
+      {/* Overlay menu */}
       <AnimatePresence>
         {menuOpen && (
           <motion.div
@@ -280,10 +278,8 @@ export default function Navbar() {
       </AnimatePresence>
 
       <style>{`
-        @media (min-width: 768px) {
-          #desktop-nav { display: flex !important; align-items: center; gap: 2.5rem; }
-          #mobile-theme-toggle { display: none !important; }
-          #desktop-nav + div button { display: none !important; }
+        @media (min-width: 900px) {
+          #desktop-nav { display: flex !important; align-items: center; justify-content: center; gap: 2.5rem; }
         }
       `}</style>
     </motion.header>

@@ -1,6 +1,7 @@
 import { motion, useReducedMotion } from 'framer-motion'
 import { Link } from 'react-router-dom'
 import { ease as editorialEasing } from '../utils/motion'
+import EditorialImage from './motion/EditorialImage'
 
 // Left column: name slides up from below overflow-hidden container
 const leftContainer = {
@@ -57,6 +58,28 @@ export default function Hero({ preloaderDone }) {
         overflow: 'hidden',
       }}
     >
+      {/* Background Hero Visual */}
+      <div
+        style={{
+          position: 'absolute',
+          top: 0,
+          left: 0,
+          width: '100%',
+          height: '100%',
+          opacity: 0.15,
+          zIndex: 0,
+          pointerEvents: 'none',
+          mixBlendMode: 'luminosity'
+        }}
+      >
+        <EditorialImage 
+          src="/images/hazem-hero.jpg" 
+          alt="Abstract Background" 
+          aspectRatio="auto"
+          style={{ height: '100%' }}
+        />
+      </div>
+
       {/* Subtle grid overlay */}
       <div
         style={{

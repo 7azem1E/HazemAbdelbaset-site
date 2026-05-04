@@ -129,12 +129,12 @@ body {
 }
 
 h1, h2, h3, h4, h5, h6 {
-  letter-spacing: -0.03em;
-  line-height: 1.1;
+  letter-spacing: -0.04em;
+  line-height: 1.05;
 }
 
 p {
-  line-height: 1.8;
+  line-height: 1.9;
 }
 
 /* ─── Smooth theme transition ───────────────────────────────────────────── */

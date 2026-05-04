@@ -106,9 +106,9 @@ export const blogPosts = [
 ]
 
 export const blogCategories = [
-  'All',
-  'Visual Systems',
-  'Social Media Presence',
-  'Campaign Thinking',
-  'Brand Identity',
+  { label: 'All', value: 'all' },
+  { label: 'Visual Systems', value: 'Visual Systems' },
+  { label: 'Social Media Presence', value: 'Social Media Presence' },
+  { label: 'Campaign Thinking', value: 'Campaign Thinking' },
+  { label: 'Brand Identity', value: 'Brand Identity' },
 ]
